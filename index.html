@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LEGENDS — The Footballers Showcase</title>
+<meta name="claude:search" content="A cinematic, animated website celebrating football stars. It has an intro curtain reveal, a spotlight hero, an interactive player selector with animated attribute bars, scrolling stat counters and a career timeline. Dark, film-poster look similar to a sports documentary landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080c;--fg:#f3f1ea;--mut:#8b8f9a;--card:#0f1118;--line:#232634;--accent:#ffd23f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f1ea;--fg:#14151a;--mut:#5d616c;--card:#fff;--line:#d9d5ca}}
+:root[data-theme="dark"]{--bg:#07080c;--fg:#f3f1ea;--mut:#8b8f9a;--card:#0f1118;--line:#232634}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+body.lock{overflow:hidden}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+#loader .c{position:absolute;top:0;bottom:0;width:50.5%;background:#050609;transition:transform 1.2s cubic-bezier(.77,0,.18,1) .2s}
+#loader .l{left:0}#loader .r{right:0}
+#loader.go .l{transform:translateX(-100%)}#loader.go .r{transform:translateX(100%)}
+#count{position:relative;z-index:2;font-size:clamp(5rem,22vw,14rem);color:#f3f1ea;transition:opacity .5s,transform .6s}
+#count small{display:block;font:300 .8rem Inter;letter-spacing:.5em;text-align:center;color:#8b8f9a}
+#loader.go #count{opacity:0;transform:scale(1.4)}
+#loader.done{display:none}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;mix-blend-mode:difference;color:#fff}
+nav b{font:1.8rem 'Bebas Neue';letter-spacing:.15em}
+nav a{color:#fff;text-decoration:none;margin-left:1.6rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:6rem 5vw}
+.spot{position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);transition:background .2s}
+.pitch{position:absolute;inset:-20%;opacity:.12;background:repeating-linear-gradient(90deg,transparent 0 80px,var(--fg) 80px 81px),radial-gradient(circle at 50% 50%,transparent 180px,var(--fg) 181px 183px,transparent 184px);transform:perspective(600px) rotateX(60deg) translateY(var(--py,0));animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:160px 0,0 0}}
+.hero h1{position:relative;font-size:clamp(4rem,17vw,15rem);line-height:.85}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(80%) rotateX(-80deg);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.07s + 1.6s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p{position:relative;margin-top:1.6rem;color:var(--mut);letter-spacing:.4em;font-size:.8rem;text-transform:uppercase;opacity:0;animation:fade 1.2s 2.8s forwards}
+@keyframes fade{to{opacity:1}}
+.ball{position:absolute;right:10%;bottom:14%;width:clamp(70px,10vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd2d8 55%,#7b7f8a);box-shadow:0 40px 40px -20px #000;animation:bounce 2.4s cubic-bezier(.3,0,.6,1) infinite;display:grid;place-items:center;font-size:clamp(2rem,5vw,4rem)}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-120px) rotate(180deg)}}
+.scroll{position:absolute;bottom:2rem;left:50%;width:1px;height:60px;background:linear-gradient(var(--fg),transparent);animation:sc 2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:1rem 0}
+.mq div{display:inline-block;font:clamp(1.8rem,5vw,3.5rem) 'Bebas Neue';animation:mq 26s linear infinite;color:transparent;-webkit-text-stroke:1px var(--mut)}
+.mq b{color:var(--accent);-webkit-text-stroke:0;margin:0 1.5rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:8rem 5vw;position:relative}
+.eyebrow{color:var(--accent);letter-spacing:.4em;font-size:.72rem;text-transform:uppercase;margin-bottom:1rem}
+h2{font-size:clamp(3rem,9vw,7rem);line-height:.9}
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* showcase */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.5rem 0}
+.tab{background:none;border:1px solid var(--line);color:var(--fg);padding:.7rem 1.3rem;border-radius:99px;font:inherit;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .35s}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.stage{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:3rem;overflow:hidden;min-height:480px}
+.stage::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 65%);opacity:.25;transition:background 1s}
+.num{font-size:clamp(12rem,32vw,26rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--accent);text-align:center;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.vis{position:relative;display:grid;place-items:center;padding-bottom:1.5rem}
+.vis .num{grid-area:1/1;opacity:.55}
+.frame{grid-area:1/1;position:relative;z-index:1;width:min(72%,320px);aspect-ratio:3/4;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 35%,#000),#05060a);box-shadow:0 30px 60px -20px color-mix(in srgb,var(--accent) 60%,transparent);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),border-color .8s}
+.frame:hover{transform:translateY(-8px) scale(1.02)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;animation:zoom 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoom{from{transform:scale(1.25);filter:blur(8px)}to{transform:none;filter:none}}
+.frame svg{width:100%;height:100%;display:block;color:var(--accent)}
+.up{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:2;background:var(--accent);color:#111;padding:.5rem 1.1rem;border-radius:99px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-weight:600;white-space:nowrap}
+.stage.swap .frame{opacity:0;transform:translateY(40px) scale(.94)}
+.info{position:relative;transition:opacity .45s,transform .45s}
+.stage.swap .info{opacity:0;transform:translateX(40px)}
+.stage.swap .num{opacity:0;transform:scale(.8) rotate(-4deg)}
+.info h3{font-size:clamp(3rem,7vw,5.5rem);line-height:.9}
+.meta{color:var(--mut);margin:.8rem 0 1.6rem;letter-spacing:.2em;font-size:.78rem;text-transform:uppercase}
+.info p{color:var(--mut);line-height:1.7;max-width:46ch;margin-bottom:2rem;font-weight:300}
+.bar{margin:.9rem 0}.bar div:first-child{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
+.track{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:4px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:4rem}
+.stat{background:var(--bg);padding:3rem 1.5rem;text-align:center;transition:background .4s}
+.stat:hover{background:var(--card)}
+.stat .big{font-size:clamp(3.5rem,8vw,6rem);color:var(--accent)}
+.stat span{color:var(--mut);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+/* timeline */
+.tl{position:relative;margin-top:4rem;padding-left:2rem;border-left:1px solid var(--line)}
+.ev{position:relative;padding:0 0 3.5rem 2rem}
+.ev::before{content:"";position:absolute;left:-2.5rem;top:.5rem;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2.5s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ev b{font:2.6rem 'Bebas Neue';color:var(--accent)}
+.ev h3{font-size:2rem}.ev p{color:var(--mut);font-weight:300;max-width:55ch;margin-top:.3rem;line-height:1.6}
+footer{text-align:center;padding:6rem 5vw 4rem;border-top:1px solid var(--line)}
+footer .big{font-size:clamp(3rem,14vw,11rem);line-height:.9;background:linear-gradient(var(--fg),transparent 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{color:var(--mut);font-size:.75rem;letter-spacing:.3em;margin-top:1rem}
+.cur{position:fixed;width:34px;height:34px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;left:-50px;top:-50px}
+.cur.h{width:70px;height:70px;background:color-mix(in srgb,var(--accent) 20%,transparent)}
+@media(max-width:800px){.stage{grid-template-columns:1fr;padding:2rem}.cur{display:none}nav a{margin-left:.9rem}.ball{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="lock">
+<div id="loader"><div class="c l"></div><div class="c r"></div><div id="count"><span id="n">0</span><small>KICK OFF</small></div></div>
+<div class="cur" id="cur"></div>
+<nav><b>LEGENDS</b><div><a href="#players">Players</a><a href="#numbers">Numbers</a><a href="#moments">Moments</a></div></nav>
+
+<header class="hero" id="hero">
+<div class="pitch"></div><div class="spot"></div>
+<div><h1 id="title" aria-label="The Beautiful Game"></h1><p>Where legends are made</p></div>
+<div class="ball">⚽</div><div class="scroll"></div>
+</header>
+
+<div class="mq"><div id="mq"></div></div>
+
+<section id="players">
+<div class="eyebrow rv">Chapter 01</div><h2 class="rv">The Icons</h2>
+<div class="tabs rv" id="tabs"></div>
+<div class="stage rv" id="stage">
+<div class="vis"><div class="num big" id="pnum">10</div><div class="frame" id="frame"></div><label class="up">Add photo<input type="file" id="file" accept="image/*" hidden></label></div>
+<div class="info">
+<h3 id="pname"></h3><div class="meta" id="pmeta"></div><p id="pbio"></p><div id="bars"></div>
+</div></div>
+</section>
+
+<section id="numbers">
+<div class="eyebrow rv">Chapter 02</div><h2 class="rv">The Game in Numbers</h2>
+<div class="stats rv">
+<div class="stat"><div class="big" data-to="11">0</div><span>Players a side</span></div>
+<div class="stat"><div class="big" data-to="90">0</div><span>Minutes of drama</span></div>
+<div class="stat"><div class="big" data-to="211">0</div><span>FIFA member nations</span></div>
+<div class="stat"><div class="big" data-to="4">0</div><span>Years between World Cups</span></div>
+</div></section>
+
+<section id="moments">
+<div class="eyebrow rv">Chapter 03</div><h2 class="rv">Defining Moments</h2>
+<div class="tl">
+<div class="ev rv"><b>2014</b><h3>Maracanã, Rio</h3><p>Germany lift the World Cup in extra time, ending a long wait in a final remembered for its tension.</p></div>
+<div class="ev rv"><b>2018</b><h3>A Teenager Takes the Stage</h3><p>Kylian Mbappé announces himself to the world with blistering pace as France win in Russia.</p></div>
+<div class="ev rv"><b>2022</b><h3>Lusail, Qatar</h3><p>Argentina and France play out one of the most dramatic finals ever, decided on penalties.</p></div>
+</div></section>
+
+<footer><div class="big">LEGENDS</div><p>THE GAME NEVER ENDS · 90+</p></footer>
+
+<script>
+const P=[
+{n:"Lionel Messi",no:10,pos:"Forward · Argentina",c:"#7ec8ff",b:"A genius of close control and vision, Messi turned dribbling into poetry and carried Argentina to World Cup glory in 2022.",s:{Dribbling:98,Vision:96,Finishing:93,Pace:80}},
+{n:"Cristiano Ronaldo",no:7,pos:"Forward · Portugal",c:"#ff4d4d",b:"Relentless, athletic and driven, Ronaldo built a career on goals, aerial power and an unmatched work ethic across multiple leagues.",s:{Finishing:95,Heading:96,Power:94,Pace:84}},
+{n:"Kylian Mbappé",no:10,pos:"Forward · France",c:"#4d7cff",b:"Explosive acceleration and cool finishing made Mbappé a World Cup winner as a teenager and a defining star of his generation.",s:{Pace:99,Dribbling:92,Finishing:94,Vision:84}},
+{n:"Erling Haaland",no:9,pos:"Striker · Norway",c:"#7fe3ff",b:"A modern goal machine combining size, sprint speed and a clinical eye for the net, setting scoring records wherever he goes.",s:{Finishing:97,Power:96,Pace:92,Vision:74}},
+{n:"Jude Bellingham",no:5,pos:"Midfielder · England",c:"#ffd23f",b:"A complete midfielder with composure far beyond his age, arriving late in the box and leading by example.",s:{Vision:88,Dribbling:87,Stamina:92,Finishing:84}},
+{n:"Neymar Jr",no:10,pos:"Forward · Brazil",c:"#3ddc84",b:"Flair, tricks and fearless one-on-one play made Neymar one of the most entertaining attackers of his era and a Brazilian icon.",s:{Dribbling:97,Flair:98,Vision:89,Pace:88}},
+{n:"Kevin De Bruyne",no:17,pos:"Midfielder · Belgium",c:"#5ab0ff",b:"A master passer whose range and crossing turn quiet midfield moments into goals, the creative engine of Belgium's golden generation.",s:{Passing:98,Vision:97,Shooting:90,Stamina:86}},
+{n:"Mohamed Salah",no:11,pos:"Forward · Egypt",c:"#ff6b6b",b:"Lightning pace and a lethal left foot made Salah a prolific scorer and a national hero across Egypt and the wider game.",s:{Pace:93,Finishing:94,Dribbling:90,Stamina:85}},
+{n:"Vinícius Júnior",no:7,pos:"Winger · Brazil",c:"#ffe14d",b:"Electric on the wing, Vinícius pairs dazzling footwork with explosive speed and a growing eye for the big goal.",s:{Pace:97,Dribbling:95,Flair:94,Finishing:86}},
+{n:"Luka Modrić",no:10,pos:"Midfielder · Croatia",c:"#ff5fa2",b:"Graceful and tireless, Modrić controls the tempo with sublime passing and led Croatia to a World Cup final and a Ballon d'Or.",s:{Passing:96,Vision:95,Stamina:88,Control:97}}
+];
+/* PHOTOS: put your image files in an "images" folder next to this HTML file.
+   Change any path (or use a full https:// image URL) below. */
+const IMG={
+"Lionel Messi":"images/messi.jpg","Cristiano Ronaldo":"images/ronaldo.jpg","Kylian Mbappé":"images/mbappe.jpg",
+"Erling Haaland":"images/haaland.jpg","Jude Bellingham":"images/bellingham.jpg","Neymar Jr":"images/neymar.jpg",
+"Kevin De Bruyne":"images/debruyne.jpg","Mohamed Salah":"images/salah.jpg","Vinícius Júnior":"images/vinicius.jpg","Luka Modrić":"images/modric.jpg"};
+P.forEach(p=>p.img=IMG[p.n]||"");
+let cur_i=0;
+const $=s=>document.querySelector(s);
+function silhouette(p){const ini=p.n.split(' ').map(w=>w[0]).slice(0,2).join('');
+return `<svg viewBox="0 0 300 400" aria-label="${p.n} placeholder"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient></defs><circle cx="150" cy="140" r="62" fill="url(#g)"/><path d="M30 400c0-95 52-150 120-150s120 55 120 150z" fill="url(#g)"/><text x="150" y="365" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="64" fill="currentColor" opacity=".9" letter-spacing="4">${ini}</text></svg>`}
+function setFrame(i){const p=P[i],f=$('#frame');
+if(p.img){const im=new Image();im.alt=p.n;im.onerror=()=>{f.innerHTML=silhouette(p)};im.src=p.img;f.innerHTML='';f.appendChild(im)}
+else f.innerHTML=silhouette(p)}
+document.addEventListener('change',e=>{if(e.target.id!=='file'||!e.target.files[0])return;
+P[cur_i].img=URL.createObjectURL(e.target.files[0]);setFrame(cur_i);e.target.value=''});
+// title letters
+$('#title').innerHTML='THE BEAUTIFUL GAME'.split('').map((c,i)=>c===' '?'<br>':`<span style="--i:${i}">${c}</span>`).join('');
+$('#mq').innerHTML=Array(2).fill(P.map(p=>p.n.toUpperCase()+'<b>⚽</b>').join('')).join('');
+// loader
+let v=0;const n=$('#n');
+const t=setInterval(()=>{v+=Math.ceil(Math.random()*6);if(v>=100){v=100;clearInterval(t);
+setTimeout(()=>{$('#loader').classList.add('go');document.body.classList.remove('lock');setTimeout(()=>$('#loader').classList.add('done'),1700)},300)}
+n.textContent=v},45);
+// players
+const tabs=$('#tabs'),stage=$('#stage');
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=p.n.split(' ').pop();b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i,first){
+const go=()=>{const p=P[i];
+document.documentElement.style.setProperty('--accent',p.c);
+$('#pnum').textContent=p.no;$('#pname').textContent=p.n;$('#pmeta').textContent=p.pos;$('#pbio').textContent=p.b;
+$('#bars').innerHTML=Object.entries(p.s).map(([k,x])=>`<div class="bar"><div><span>${k}</span><span>${x}</span></div><div class="track"><div class="fill" data-w="${x}"></div></div></div>`).join('');
+[...tabs.children].forEach((e,j)=>e.classList.toggle('on',j===i));
+cur_i=i;setFrame(i);
+stage.classList.remove('swap');
+setTimeout(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),60)};
+if(first){go();return}
+stage.classList.add('swap');setTimeout(go,420)}
+show(0,true);
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-to]').forEach(c=>{const to=+c.dataset.to;let s=null;
+const f=ts=>{s=s||ts;const k=Math.min((ts-s)/1600,1);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// spotlight + cursor + parallax
+const hero=$('#hero'),cur=$('#cur');
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('button,a').forEach(e=>{e.addEventListener('mouseenter',()=>cur.classList.add('h'));e.addEventListener('mouseleave',()=>cur.classList.remove('h'))});
+addEventListener('scroll',()=>{hero.style.setProperty('--py',(scrollY*.15)+'px')},{passive:true});
+</script>
+</body>
+</html>
